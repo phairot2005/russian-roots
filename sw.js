@@ -1,4 +1,4 @@
-const CACHE = "russian-roots-v2";
+const CACHE = "russian-app-v4";
 const ASSETS = ["./", "./index.html", "./1798532551926.png"];
 
 self.addEventListener("install", (e) => {
@@ -16,7 +16,33 @@ self.addEventListener("activate", (e) => {
 });
 
 self.addEventListener("fetch", (e) => {
+  const req = e.request;
+  if (req.method !== "GET") return;
+
+  const isHtml = req.mode === "navigate" || req.destination === "document";
+
+  if (isHtml) {
+    e.respondWith(
+      fetch(req, { cache: "no-store" })
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, copy));
+          return res;
+        })
+        .catch(() => caches.match(req).then((r) => r || caches.match("./index.html")))
+    );
+    return;
+  }
+
   e.respondWith(
-    caches.match(e.request).then((res) => res || fetch(e.request))
+    caches.match(req).then(
+      (cached) =>
+        cached ||
+        fetch(req).then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, copy));
+          return res;
+        })
+    )
   );
 });
