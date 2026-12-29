@@ -581,6 +581,42 @@
     } catch {}
   }
 
+  function playMascotTone(isCorrect) {
+    if (!state.sfx) return;
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const now = ctx.currentTime;
+      const notes = isCorrect ? [520, 680] : [260, 185];
+      notes.forEach((f, i) => {
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = isCorrect ? "triangle" : "sawtooth";
+        o.frequency.setValueAtTime(f, now + i * 0.09);
+        g.gain.setValueAtTime(0.05, now + i * 0.09);
+        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.12);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now + i * 0.09);
+        o.stop(now + i * 0.09 + 0.13);
+      });
+      setTimeout(() => ctx.close(), 400);
+    } catch {}
+  }
+
+  function sayMascot(text) {
+    if (!state.sfx || !("speechSynthesis" in window)) return;
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const voices = speechSynthesis.getVoices ? speechSynthesis.getVoices() : [];
+      const th = voices.find(v => /th/i.test(v.lang));
+      if (th) u.voice = th;
+      u.lang = "th-TH";
+      u.rate = 1.08;
+      u.pitch = 1.25;
+      speechSynthesis.speak(u);
+    } catch {}
+  }
+
   function speak(text) {
     if (!("speechSynthesis" in window)) return;
     speechSynthesis.cancel();
@@ -629,6 +665,8 @@
       const custom = rootText && ROAST_BY_ROOT[rootText];
       msg.textContent = custom || ROASTS[Math.floor(Math.random() * ROASTS.length)];
     }
+    playMascotTone(isCorrect);
+    sayMascot(msg.textContent);
   }
 
   function showLevelSummaryMascot(lvl, st) {
@@ -657,6 +695,8 @@
     msg.textContent = ok
       ? `จบ ${lvl.id} แบบจำได้ ${known}/${total} ก็พอถูไถ... แต่อย่าเพิ่งเหลิงไปด่านหน้า`
       : `จบ ${lvl.id} แบบจำได้แค่ ${known}/${total} เองเหรอ? เหลือกองเบลออีกเพียบเลยนะ`;
+    playMascotTone(ok);
+    sayMascot(msg.textContent);
   }
 
   function hideMascot() {
@@ -847,7 +887,6 @@
     const [rootText, , meaning] = lvl.items[itemIdx] || [];
     const ok = btn.textContent === meaning;
     btn.classList.add(ok ? "ok" : "bad");
-    beep(ok ? 780 : 340, ok ? 80 : 120);
     showMascot(ok, rootText);
     setTimeout(() => markCard(itemIdx, ok, { skipMascot: true }), 1300);
   }
