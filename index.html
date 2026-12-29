@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
+  <link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#0b1020" />
+<link rel="apple-touch-icon" href="1798532551926.png" />
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Russian Roots • 4 ด่าน (รากศัพท์)</title>
@@ -441,6 +445,11 @@
     btn.classList.add(ok ? "ok" : "bad");
     setTimeout(() => markCard(itemIdx, ok), 500);
   }
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
 
   render();
 </script>
