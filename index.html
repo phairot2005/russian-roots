@@ -2,8 +2,8 @@
 <html lang="th">
 <head>
   <link rel="manifest" href="manifest.json" />
-<meta name="theme-color" content="#0b1020" />
-<link rel="apple-touch-icon" href="1798532551926.png" />
+  <meta name="theme-color" content="#0b1020" />
+  <link rel="apple-touch-icon" href="1798532551926.png" />
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -245,6 +245,8 @@
   let idx = 0;
   let flipped = false;
   let answered = false;
+  let quizKey = null;
+  let quizOptions = [];
 
   function loadState() {
     try {
@@ -287,7 +289,7 @@
   function toggleSfx() { state.sfx = !state.sfx; save(); renderHud(); }
   function resetAll() {
     if (!confirm("รีเซ็ต XP, ดาว และสถานะรากศัพท์ทั้งหมดไหม?")) return;
-    state = defaultState(); currentLevelId = null; save(); render();
+    state = defaultState(); currentLevelId = null; quizKey = null; quizOptions = []; save(); render();
   }
 
   function calcStars(lvl, st) {
@@ -310,7 +312,25 @@
     document.title = `Russian Roots • ${LEVELS.length} ด่าน`;
   }
 
-  function openLevel(id) { currentLevelId = id; mode = "flash"; idx = 0; flipped = false; answered = false; render(); }
+  function openLevel(id) {
+    currentLevelId = id; mode = "flash"; idx = 0; flipped = false; answered = false;
+    quizKey = null; quizOptions = []; render();
+  }
+
+  function getQuizOptions(itemIdx, meaning) {
+    const key = `${currentLevelId}:${mode}:${idx}:${itemIdx}`;
+    if (quizKey === key && quizOptions.length === 4) return quizOptions;
+    const allMeanings = LEVELS.flatMap(l => l.items.map(x => x[2]));
+    const opts = [meaning];
+    while (opts.length < 4) {
+      const cand = allMeanings[Math.floor(Math.random() * allMeanings.length)];
+      if (!opts.includes(cand)) opts.push(cand);
+    }
+    opts.sort(() => Math.random() - 0.5);
+    quizKey = key;
+    quizOptions = opts;
+    return opts;
+  }
 
   function render() {
     renderHud();
@@ -353,13 +373,13 @@
 
     app.innerHTML = `
       <div class="stage-bar">
-        <button class="back-btn" onclick="currentLevelId=null; render();">← ด่าน</button>
+        <button class="back-btn" onclick="currentLevelId=null; quizKey=null; render();">← ด่าน</button>
         <div style="font-weight:800;">${lvl.id}: ${lvl.title}</div>
       </div>
       <div class="modes">
-        <button class="${mode==='flash'?'active':''}" onclick="mode='flash'; flipped=false; idx=0; render();">ไถการ์ด</button>
-        <button class="${mode==='quiz'?'active':''}" onclick="mode='quiz'; answered=false; idx=0; render();">ทายความหมาย</button>
-        <button class="${mode==='blur'?'active':''}" onclick="mode='blur'; flipped=false; idx=0; render();">เฉพาะที่ยังเบลอ (${st.blur.length})</button>
+        <button class="${mode==='flash'?'active':''}" onclick="mode='flash'; flipped=false; idx=0; quizKey=null; render();">ไถการ์ด</button>
+        <button class="${mode==='quiz'?'active':''}" onclick="mode='quiz'; answered=false; idx=0; quizKey=null; render();">ทายความหมาย</button>
+        <button class="${mode==='blur'?'active':''}" onclick="mode='blur'; flipped=false; idx=0; quizKey=null; render();">เฉพาะที่ยังเบลอ (${st.blur.length})</button>
       </div>
       <div id="stage"></div>
       <div class="footer-bar">
@@ -370,7 +390,7 @@
 
     const stage = document.getElementById("stage");
     if (!pool.length) {
-      stage.innerHTML = `<div class="card"><div class="meaning">ไม่มีคำในกอง "ยังเบลอ" แล้ว </div></div>`;
+      stage.innerHTML = `<div class="card"><div class="meaning">ไม่มีคำในกอง "ยังเบลอ" แล้ว</div></div>`;
       return;
     }
 
@@ -380,21 +400,15 @@
 
     if (mode === "quiz") {
       answered = false;
-      const allMeanings = LEVELS.flatMap(l => l.items.map(x => x[2]));
-      const opts = [meaning];
-      while (opts.length < 4) {
-        const cand = allMeanings[Math.floor(Math.random() * allMeanings.length)];
-        if (!opts.includes(cand)) opts.push(cand);
-      }
-      opts.sort(() => Math.random() - 0.5);
+      const opts = getQuizOptions(itemIdx, meaning);
       stage.innerHTML = `
         <div class="card">
           <div class="tag">${lvl.id} • ${itemIdx + 1}/${lvl.items.length}</div>
           <div class="root">${root}</div>
           ${showRead ? `<div class="read">${read}</div>` : `<div class="read">&nbsp;</div>`}
-          <button class="btn-tts" onclick="speak('${root}')"> ฟังเสียง</button>
+          <button class="btn-tts" onclick="speak('${root}')">ฟังเสียง</button>
           <div class="choices">
-            ${opts.map(o => `<button onclick="pickQuiz(this, ${o === meaning}, ${itemIdx})">${o}</button>`).join("")}
+            ${opts.map((o, i) => `<button data-opt="${i}" onclick="pickQuiz(this, ${itemIdx})">${o}</button>`).join("")}
           </div>
         </div>
       `;
@@ -402,7 +416,7 @@
     }
 
     const famHtml = fam.map(([w, m]) =>
-      `<div><span class="w" onclick="speak('${w}')"> ${w}</span><span class="m">${m}</span></div>`
+      `<div><span class="w" onclick="speak('${w}')">${w}</span><span class="m">${m}</span></div>`
     ).join("");
 
     stage.innerHTML = `
@@ -410,7 +424,7 @@
         <div class="tag">${lvl.id} • ${itemIdx + 1}/${lvl.items.length}</div>
         <div class="root">${root}</div>
         ${showRead ? `<div class="read">${read}</div>` : `<div class="read">&nbsp;</div>`}
-        <button class="btn-tts" onclick="speak('${root}')"> ฟังเสียง</button>
+        <button class="btn-tts" onclick="speak('${root}')">ฟังเสียง</button>
         ${flipped ? `<div class="meaning">${meaning}</div><div class="family">${famHtml}</div>` : `<div class="read" style="margin-top:16px;">กดพลิกดูความหมายด้านล่าง</div>`}
       </div>
       <div class="controls">
@@ -436,23 +450,25 @@
       state.streak = 0; beep(340, 120);
     }
     st.stars = calcStars(lvl, st);
-    save(); flipped = false; idx++; render();
+    save(); flipped = false; quizKey = null; idx++; render();
   }
 
-  function pickQuiz(btn, ok, itemIdx) {
+  function pickQuiz(btn, itemIdx) {
     if (answered) return;
     answered = true;
+    const lvl = LEVELS.find(x => x.id === currentLevelId);
+    const meaning = lvl.items[itemIdx]?.[2];
+    const ok = btn.textContent === meaning;
     btn.classList.add(ok ? "ok" : "bad");
     setTimeout(() => markCard(itemIdx, ok), 500);
   }
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
-  });
-}
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
 
   render();
 </script>
 </body>
 </html>
-
