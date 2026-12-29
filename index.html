@@ -137,37 +137,6 @@
     }
     .choices button.ok { background: var(--ok); color: #052e16; border-color: var(--ok); }
     .choices button.bad { background: var(--bad); color: #fff; border-color: var(--bad); }
-
-    /* มาสคอตหน้ากวนตีนชุดเต็ม */
-    .mascot-box {
-      display: none; align-items: center; gap: 12px;
-      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-      padding: 12px 14px; margin-top: 12px;
-    }
-    .mascot-box.show { display: flex; }
-    .mascot-box.roast { border-color: var(--bad); box-shadow: 0 0 0 1px rgba(239,68,68,0.28); }
-    .mascot-box.smug  { border-color: var(--ok);  box-shadow: 0 0 0 1px rgba(34,197,94,0.28); }
-    .mascot-svg { width: 58px; height: 58px; flex-shrink: 0; }
-    .mascot-tag {
-      display: inline-block; font-size: 0.72rem; font-weight: 800;
-      padding: 2px 8px; border-radius: 99px; margin-bottom: 4px;
-      background: var(--bg); color: var(--accent-2); border: 1px solid var(--line);
-    }
-    .mascot-box.roast .mascot-tag { color: #fca5a5; border-color: rgba(239,68,68,0.5); }
-    .mascot-box.smug  .mascot-tag { color: #86efac; border-color: rgba(34,197,94,0.5); }
-    .mascot-msg { font-size: 0.9rem; font-weight: 700; line-height: 1.38; }
-    .mascot-svg.roast { animation: mascotRoast 0.38s ease; }
-    .mascot-svg.smug  { animation: mascotSmug 0.38s ease; }
-    @keyframes mascotRoast {
-      0%,100% { transform: translateX(0) rotate(0deg); }
-      25% { transform: translateX(-6px) rotate(-5deg); }
-      75% { transform: translateX(6px) rotate(5deg); }
-    }
-    @keyframes mascotSmug {
-      0%,100% { transform: scale(1) rotate(0deg); }
-      50% { transform: scale(1.1) rotate(3deg); }
-    }
-
     .footer-bar {
       display: flex; justify-content: space-between; align-items: center;
       margin-top: 12px; color: var(--muted); font-size: 0.85rem;
@@ -198,22 +167,6 @@
     </div>
   </div>
   <div id="app"></div>
-  <div class="mascot-box" id="mascotBox">
-    <svg id="mascotSvg" class="mascot-svg" viewBox="0 0 80 80" aria-hidden="true">
-      <circle id="mascotRing" cx="40" cy="40" r="35" fill="#1b2542" stroke="#38bdf8" stroke-width="3" />
-      <circle id="eyeL" cx="28" cy="35" r="5" fill="#f8fafc" />
-      <circle id="eyeR" cx="52" cy="35" r="5" fill="#f8fafc" />
-      <circle id="pupilL" cx="28" cy="35" r="2.3" fill="#0b1020" />
-      <circle id="pupilR" cx="52" cy="35" r="2.3" fill="#0b1020" />
-      <path id="mascotBrow" d="M19 25 L36 29 M61 25 L44 29" stroke="#facc15" stroke-width="3.6" stroke-linecap="round" />
-      <path id="mascotSweat" d="M65 19 Q69 27 65 32 Q61 27 65 19 Z" fill="#38bdf8" opacity="0" />
-      <path id="mascotMouth" d="M27 54 Q40 49 53 54" fill="none" stroke="#f8fafc" stroke-width="3.4" stroke-linecap="round" />
-    </svg>
-    <div>
-      <div class="mascot-tag" id="mascotTag">บอสมือใหม่</div>
-      <div class="mascot-msg" id="mascotMsg"></div>
-    </div>
-  </div>
 </div>
 
 <script>
@@ -518,23 +471,7 @@
         ["скуч", "สกุช", "เบื่อ / คิดถึง", [["ску́чный", "น่าเบื่อ"], ["скуча́ть", "คิดถึง/เหงา"], ["ску́ка", "ความเบื่อ"]]]
       ]
     }
-  ];
-
-  const ROAST_BY_ROOT = {
-    "свет": "свет แปลว่าแสง/โลกนะ ไม่ใช่ดิน! ดวงตาคุณเปิดโหมดประหยัดพลังงานอยู่เหรอ?"
-  };
-  const ROASTS = [
-    "ตัวเลือกมันก็วางอยู่ตรงหน้าแท้ ๆ ยังอุตส่าห์เดินชนเสาได้อีก",
-    "สภาพนี้ถ้าไปสอบ Podfak คงต้องขอเวลานอกไปตั้งสติก่อน 10 นาที",
-    "กดผิดจนระบบเริ่มสงสัยว่าคุณอยากเรียนหรืออยากทดสอบความอดทนผม",
-    "ยังเบลอเหรอ? เก็บเข้ากอง 'เดี๋ยวค่อยจำ' ไว้อีกหนึ่งนะ"
-  ];
-  const PRAISE = [
-    "เออ ถูกก็ได้... แต่แอบเดาใช่ไหม? อย่าเพิ่งยิ้มกว้าง เดี๋ยวข้อหน้าแหก",
-    "อืม พอถูไถ ไม่ถึงกับอัจฉริยะ แต่ก็ไม่ทำเสียชื่อเสียงวันนี้",
-    "ฟลุกผ่านด่านไปได้อีกหนึ่ง ยินดีด้วย... แค่นิดเดียวนะ",
-    "ยอมรับก็ได้ว่าไม่โป๊ะรอบนี้ แต่ยังห่างไกลคำว่าเก่งจริงอีกเยอะ"
-  ];
+    ];
 
   const STORAGE_KEY = "russian_roots_quest_v1";
   const defaultState = () => ({
@@ -581,42 +518,6 @@
     } catch {}
   }
 
-  function playMascotTone(isCorrect) {
-    if (!state.sfx) return;
-    try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const now = ctx.currentTime;
-      const notes = isCorrect ? [520, 680] : [260, 185];
-      notes.forEach((f, i) => {
-        const o = ctx.createOscillator();
-        const g = ctx.createGain();
-        o.type = isCorrect ? "triangle" : "sawtooth";
-        o.frequency.setValueAtTime(f, now + i * 0.09);
-        g.gain.setValueAtTime(0.05, now + i * 0.09);
-        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.12);
-        o.connect(g); g.connect(ctx.destination);
-        o.start(now + i * 0.09);
-        o.stop(now + i * 0.09 + 0.13);
-      });
-      setTimeout(() => ctx.close(), 400);
-    } catch {}
-  }
-
-  function sayMascot(text) {
-    if (!state.sfx || !("speechSynthesis" in window)) return;
-    try {
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      const voices = speechSynthesis.getVoices ? speechSynthesis.getVoices() : [];
-      const th = voices.find(v => /th/i.test(v.lang));
-      if (th) u.voice = th;
-      u.lang = "th-TH";
-      u.rate = 1.08;
-      u.pitch = 1.25;
-      speechSynthesis.speak(u);
-    } catch {}
-  }
-
   function speak(text) {
     if (!("speechSynthesis" in window)) return;
     speechSynthesis.cancel();
@@ -625,89 +526,10 @@
     speechSynthesis.speak(u);
   }
 
-  function showMascot(isCorrect, rootText) {
-    const box = document.getElementById("mascotBox");
-    const svg = document.getElementById("mascotSvg");
-    const ring = document.getElementById("mascotRing");
-    const brow = document.getElementById("mascotBrow");
-    const mouth = document.getElementById("mascotMouth");
-    const sweat = document.getElementById("mascotSweat");
-    const pupilL = document.getElementById("pupilL");
-    const pupilR = document.getElementById("pupilR");
-    const tag = document.getElementById("mascotTag");
-    const msg = document.getElementById("mascotMsg");
-    if (!box || !svg || !msg) return;
-
-    box.classList.add("show");
-    box.classList.remove("roast", "smug");
-    svg.classList.remove("roast", "smug");
-    void svg.offsetWidth;
-
-    if (isCorrect) {
-      box.classList.add("smug");
-      ring.setAttribute("stroke", "#22c55e");
-      brow.setAttribute("d", "M18 29 L36 24 M62 28 L44 26");
-      mouth.setAttribute("d", "M28 52 Q42 60 56 47");
-      sweat.setAttribute("opacity", "0");
-      pupilL.setAttribute("cx", "30"); pupilR.setAttribute("cx", "54");
-      svg.classList.add("smug");
-      tag.textContent = "ชมแบบขอไปที";
-      msg.textContent = PRAISE[Math.floor(Math.random() * PRAISE.length)];
-    } else {
-      box.classList.add("roast");
-      ring.setAttribute("stroke", "#ef4444");
-      brow.setAttribute("d", "M18 22 L36 32 M62 32 L44 22");
-      mouth.setAttribute("d", "M26 58 Q40 48 54 58");
-      sweat.setAttribute("opacity", "1");
-      pupilL.setAttribute("cx", "26"); pupilR.setAttribute("cx", "50");
-      svg.classList.add("roast");
-      tag.textContent = "บ่นกวนตีน";
-      const custom = rootText && ROAST_BY_ROOT[rootText];
-      msg.textContent = custom || ROASTS[Math.floor(Math.random() * ROASTS.length)];
-    }
-    playMascotTone(isCorrect);
-    sayMascot(msg.textContent);
-  }
-
-  function showLevelSummaryMascot(lvl, st) {
-    const box = document.getElementById("mascotBox");
-    const svg = document.getElementById("mascotSvg");
-    const ring = document.getElementById("mascotRing");
-    const brow = document.getElementById("mascotBrow");
-    const mouth = document.getElementById("mascotMouth");
-    const sweat = document.getElementById("mascotSweat");
-    const tag = document.getElementById("mascotTag");
-    const msg = document.getElementById("mascotMsg");
-    if (!box || !svg || !msg) return;
-
-    const total = lvl.items.length;
-    const known = st.known.length;
-    const ok = known >= Math.ceil(total * 0.6);
-
-    box.classList.add("show");
-    box.classList.remove("roast", "smug");
-    box.classList.add(ok ? "smug" : "roast");
-    ring.setAttribute("stroke", ok ? "#22c55e" : "#ef4444");
-    brow.setAttribute("d", ok ? "M18 29 L36 24 M62 28 L44 26" : "M18 22 L36 32 M62 32 L44 22");
-    mouth.setAttribute("d", ok ? "M28 52 Q42 60 56 47" : "M26 58 Q40 48 54 58");
-    sweat.setAttribute("opacity", ok ? "0" : "1");
-    tag.textContent = ok ? "สรุปด่าน (ขอไปที)" : "สรุปด่าน (บ่นปิดท้าย)";
-    msg.textContent = ok
-      ? `จบ ${lvl.id} แบบจำได้ ${known}/${total} ก็พอถูไถ... แต่อย่าเพิ่งเหลิงไปด่านหน้า`
-      : `จบ ${lvl.id} แบบจำได้แค่ ${known}/${total} เองเหรอ? เหลือกองเบลออีกเพียบเลยนะ`;
-    playMascotTone(ok);
-    sayMascot(msg.textContent);
-  }
-
-  function hideMascot() {
-    const box = document.getElementById("mascotBox");
-    if (box) box.classList.remove("show");
-  }
-
   function toggleSfx() { state.sfx = !state.sfx; save(); renderHud(); }
   function resetAll() {
     if (!confirm("รีเซ็ต XP, ดาว และสถานะรากศัพท์ทั้งหมดไหม?")) return;
-    state = defaultState(); currentLevelId = null; quizKey = null; quizOptions = []; hideMascot(); save(); render();
+    state = defaultState(); currentLevelId = null; quizKey = null; quizOptions = []; save(); render();
   }
 
   function calcStars(lvl, st) {
@@ -732,7 +554,7 @@
 
   function openLevel(id) {
     currentLevelId = id; mode = "flash"; idx = 0; flipped = false; answered = false;
-    quizKey = null; quizOptions = []; hideMascot(); render();
+    quizKey = null; quizOptions = []; render();
   }
 
   function getQuizOptions(itemIdx, meaning) {
@@ -791,13 +613,13 @@
 
     app.innerHTML = `
       <div class="stage-bar">
-        <button class="back-btn" onclick="currentLevelId=null; quizKey=null; hideMascot(); render();">← ด่าน</button>
+        <button class="back-btn" onclick="currentLevelId=null; quizKey=null; render();">← ด่าน</button>
         <div style="font-weight:800;">${lvl.id}: ${lvl.title}</div>
       </div>
       <div class="modes">
-        <button class="${mode==='flash'?'active':''}" onclick="mode='flash'; flipped=false; idx=0; quizKey=null; hideMascot(); render();">ไถการ์ด</button>
-        <button class="${mode==='quiz'?'active':''}" onclick="mode='quiz'; answered=false; idx=0; quizKey=null; hideMascot(); render();">ทายความหมาย</button>
-        <button class="${mode==='blur'?'active':''}" onclick="mode='blur'; flipped=false; idx=0; quizKey=null; hideMascot(); render();">เฉพาะที่ยังเบลอ (${st.blur.length})</button>
+        <button class="${mode==='flash'?'active':''}" onclick="mode='flash'; flipped=false; idx=0; quizKey=null; render();">ไถการ์ด</button>
+        <button class="${mode==='quiz'?'active':''}" onclick="mode='quiz'; answered=false; idx=0; quizKey=null; render();">ทายความหมาย</button>
+        <button class="${mode==='blur'?'active':''}" onclick="mode='blur'; flipped=false; idx=0; quizKey=null; render();">เฉพาะที่ยังเบลอ (${st.blur.length})</button>
       </div>
       <div id="stage"></div>
       <div class="footer-bar">
@@ -855,12 +677,9 @@
     `;
   }
 
-  function markCard(itemIdx, known, opts = {}) {
+  function markCard(itemIdx, known) {
     const lvl = LEVELS.find(x => x.id === currentLevelId);
     const st = state.levels[lvl.id];
-    const rootText = lvl.items[itemIdx]?.[0];
-    const finishedRound = mode === "quiz" && idx + 1 >= lvl.items.length;
-
     st.known = st.known.filter(i => i !== itemIdx);
     st.blur = st.blur.filter(i => i !== itemIdx);
     if (known) {
@@ -872,23 +691,16 @@
     }
     st.stars = calcStars(lvl, st);
     save(); flipped = false; quizKey = null; idx++; render();
-
-    if (finishedRound) {
-      showLevelSummaryMascot(lvl, st);
-    } else if (!opts.skipMascot) {
-      showMascot(known, rootText);
-    }
   }
 
   function pickQuiz(btn, itemIdx) {
     if (answered) return;
     answered = true;
     const lvl = LEVELS.find(x => x.id === currentLevelId);
-    const [rootText, , meaning] = lvl.items[itemIdx] || [];
+    const meaning = lvl.items[itemIdx]?.[2];
     const ok = btn.textContent === meaning;
     btn.classList.add(ok ? "ok" : "bad");
-    showMascot(ok, rootText);
-    setTimeout(() => markCard(itemIdx, ok, { skipMascot: true }), 1300);
+    setTimeout(() => markCard(itemIdx, ok), 500);
   }
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
